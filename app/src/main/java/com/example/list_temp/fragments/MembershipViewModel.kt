@@ -11,7 +11,7 @@ class MembershipViewModel : ViewModel() {
 
     var membershipList: MutableLiveData<List<Membership>> = MutableLiveData()
     private var _membership : Membership? = null
-    val group
+    val membership
         get()=_membership
 
     init {
@@ -21,38 +21,38 @@ class MembershipViewModel : ViewModel() {
 
         AppRepository.getInstance().membership.observeForever{
             _membership=it
-            Log.d(TAG, "GroupViewModel Текущий абонемент $it")
+            Log.d(TAG, "MembershipViewModel Текущий абонемент $it")
         }
 
         AppRepository.getInstance().client.observeForever{
             membershipList.postValue(AppRepository.getInstance().clientMemberships)
         }
     }
-    fun deleteGroup(){
-        if (group!=null)
-            AppRepository.getInstance().deleteGroup(group!!)
+    fun deleteMembership(){
+        if (membership!=null)
+            AppRepository.getInstance().deleteMembership(membership!!)
     }
-    fun appendGroup(groupName : String){
+    fun appendMembership(membershipName : String){
         val membership=Membership()
-        membership.name=groupName
+        membership.name=membershipName
         membership.clientID=client?.id
-        AppRepository.getInstance().updateGroup(membership)
+        AppRepository.getInstance().updateMembership(membership)
     }
-    fun updateGroup(groupName: String){
+    fun updateMembership(membershipName: String){
         if (_membership!=null){
-            _membership!!.name=groupName
-            AppRepository.getInstance().updateGroup(_membership!!)
+            _membership!!.name=membershipName
+            AppRepository.getInstance().updateMembership(_membership!!)
         }
     }
-    fun setCurrentGroup(position: Int){
+    fun setCurrentMembership(position: Int){
         if ((membershipList.value?.size ?: 0) > position)
-            membershipList.value?.let { AppRepository.getInstance().setCurrentGroup(it.get(position))}
+            membershipList.value?.let { AppRepository.getInstance().setCurrentMembership(it.get(position))}
     }
-    fun setCurrentGroup(membership : Membership){
-        AppRepository.getInstance().setCurrentGroup(membership)
+    fun setCurrentMembership(membership : Membership){
+        AppRepository.getInstance().setCurrentMembership(membership)
     }
-    val getGroupListPosition
-        get()= membershipList.value?.indexOfFirst {it.id==group?.id} ?:-1
+    val getMembershipListPosition
+        get()= membershipList.value?.indexOfFirst {it.id==membership?.id} ?:-1
     val client
         get()=AppRepository.getInstance().client.value
 }

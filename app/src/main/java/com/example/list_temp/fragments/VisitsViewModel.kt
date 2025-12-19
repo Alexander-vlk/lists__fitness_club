@@ -16,10 +16,10 @@ class VisitsViewModel : ViewModel() {
 
     lateinit var membership :Membership
 
-    fun set_Group(membership: Membership){
+    fun set_Membership(membership: Membership){
             this.membership=membership
            AppRepository.getInstance().listOfVisit.observeForever {
-            visitList.postValue(AppRepository.getInstance().getGroupVisits(membership.id))
+            visitList.postValue(AppRepository.getInstance().getMembershipVisits(membership.id))
         }
         AppRepository.getInstance().visit.observeForever{
             _visit=it

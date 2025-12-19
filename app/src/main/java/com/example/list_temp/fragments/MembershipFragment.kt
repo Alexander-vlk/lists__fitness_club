@@ -56,7 +56,7 @@ class MembershipFragment : Fragment(), MainActivity.Edit {
         }
     }
 
-    private inner class GroupPageAdapter(fa: FragmentActivity,
+    private inner class MembershipPageAdapter(fa: FragmentActivity,
                                          private val memberships: List<Membership>?): FragmentStateAdapter(fa) {
         override fun getItemCount(): Int {
             return (memberships?.size ?: 0)
@@ -67,34 +67,34 @@ class MembershipFragment : Fragment(), MainActivity.Edit {
         }
     }
     private fun createUI(membershipList : List<Membership>){
-        binding.tlGroup.clearOnTabSelectedListeners()
-        binding.tlGroup.removeAllTabs()
+        binding.tlMembership.clearOnTabSelectedListeners()
+        binding.tlMembership.removeAllTabs()
 
         for (i in 0 until (membershipList.size)){
-            binding.tlGroup.addTab(binding.tlGroup.newTab().apply{
+            binding.tlMembership.addTab(binding.tlMembership.newTab().apply{
                 text= membershipList.get(i).name
             })
         }
-        val adapter= GroupPageAdapter(requireActivity(), viewModel.membershipList.value)
-        binding.vpGroup.adapter=adapter
-        TabLayoutMediator(binding.tlGroup,binding.vpGroup,true,true){
+        val adapter= MembershipPageAdapter(requireActivity(), viewModel.membershipList.value)
+        binding.vpMembership.adapter=adapter
+        TabLayoutMediator(binding.tlMembership,binding.vpMembership,true,true){
                 tab,pos ->
             tab.text= membershipList.get(pos).name
         }.attach()
 
         tabPosition=0
-        if (viewModel.group != null)
-            tabPosition= if(viewModel.getGroupListPosition>=0)
-                            viewModel.getGroupListPosition
+        if (viewModel.membership != null)
+            tabPosition= if(viewModel.getMembershipListPosition>=0)
+                            viewModel.getMembershipListPosition
                          else
                              0
-        viewModel.setCurrentGroup(tabPosition)
-        binding.tlGroup.selectTab(binding.tlGroup.getTabAt(tabPosition),true)
+        viewModel.setCurrentMembership(tabPosition)
+        binding.tlMembership.selectTab(binding.tlMembership.getTabAt(tabPosition),true)
 
-        binding.tlGroup.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener{
+        binding.tlMembership.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener{
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 tabPosition= tab?.position!!
-                viewModel.setCurrentGroup(membershipList[tabPosition])
+                viewModel.setCurrentMembership(membershipList[tabPosition])
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab?) {}
@@ -104,11 +104,11 @@ class MembershipFragment : Fragment(), MainActivity.Edit {
     }
 
     override fun append() {
-        editGroup()
+        editMembership()
     }
 
     override fun update() {
-        editGroup(viewModel.group?.name ?: "" )
+        editMembership(viewModel.membership?.name ?: "" )
     }
 
     override fun delete() {
@@ -116,12 +116,12 @@ class MembershipFragment : Fragment(), MainActivity.Edit {
     }
 
     private fun deleteDialog(){
-        if (viewModel.group==null) return
+        if (viewModel.membership==null) return
         AlertDialog.Builder(requireContext())
             .setTitle("Удаление!") // заголовок
-            .setMessage("Вы действительно хотите удалить абонемент ${viewModel.group?.name ?: ""}?") // сообщение
+            .setMessage("Вы действительно хотите удалить абонемент ${viewModel.membership?.name ?: ""}?") // сообщение
             .setPositiveButton("ДА") { _, _ ->
-                viewModel.deleteGroup()
+                viewModel.deleteMembership()
             }
             .setNegativeButton("НЕТ", null)
             .setCancelable(true)
@@ -129,11 +129,11 @@ class MembershipFragment : Fragment(), MainActivity.Edit {
             .show()
     }
 
-    private fun editGroup(groupName : String=""){
+    private fun editMembership(membershipName : String=""){
         val mDialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_string, null)
         val messageText= mDialogView.findViewById<TextView>(R.id.tvInfo)
         val inputString= mDialogView.findViewById<EditText>(R.id.etString)
-        inputString.setText(groupName)
+        inputString.setText(membershipName)
         messageText.text="Укажите наименование абонемента"
 
         android.app.AlertDialog.Builder(requireContext())
@@ -141,10 +141,10 @@ class MembershipFragment : Fragment(), MainActivity.Edit {
             .setView(mDialogView)
             .setPositiveButton("подтверждаю") { _, _ ->
                 if (inputString.text.isNotBlank()) {
-                    if (groupName.isBlank())
-                        viewModel.appendGroup(inputString.text.toString())
+                    if (membershipName.isBlank())
+                        viewModel.appendMembership(inputString.text.toString())
                     else
-                        viewModel.updateGroup(inputString.text.toString())
+                        viewModel.updateMembership(inputString.text.toString())
                 }
             }
             .setNegativeButton("отмена",null)

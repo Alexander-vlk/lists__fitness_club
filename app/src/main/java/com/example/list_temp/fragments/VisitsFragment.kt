@@ -57,7 +57,7 @@ class VisitsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         viewModel = ViewModelProvider(this).get(VisitsViewModel::class.java)
-        viewModel.set_Group(membership)
+        viewModel.set_Membership(membership)
         viewModel.visitList.observe(viewLifecycleOwner){
             binding.rvVisit.adapter=VisitAdapter(it)
         }

@@ -128,31 +128,31 @@ class AppRepository {
         }
     }
 
-    fun addGroup(membership: Membership){
+    fun addMembership(membership: Membership){
         val listTmp = (listOfMembership.value ?: ListOfMembership()).apply {
             items.add(membership)
         }
         listOfMembership.postValue(listTmp)
-        setCurrentGroup(membership)
+        setCurrentMembership(membership)
     }
 
-    fun getGroupPosition(membership: Membership):Int = listOfMembership.value?.items?.indexOfFirst {
+    fun getMembershipPosition(membership: Membership):Int = listOfMembership.value?.items?.indexOfFirst {
         it.id==membership.id} ?:-1
 
-    fun setCurrentGroup(position: Int){
+    fun setCurrentMembership(position: Int){
         if(listOfMembership.value==null || position<0 ||
             (listOfMembership.value?.items?.size!!<=position))
             return
-        setCurrentGroup(listOfMembership.value?.items!![position])
+        setCurrentMembership(listOfMembership.value?.items!![position])
     }
 
-    fun setCurrentGroup (_membership:Membership){
+    fun setCurrentMembership (_membership:Membership){
         membership.postValue(_membership)
     }
 
-    fun updateGroup(membership: Membership){
-        val position = getGroupPosition(membership)
-        if (position < 0) addGroup(membership)
+    fun updateMembership(membership: Membership){
+        val position = getMembershipPosition(membership)
+        if (position < 0) addMembership(membership)
         else {
             val listTmp = listOfMembership.value!!
             listTmp.items[position]=membership
@@ -160,11 +160,11 @@ class AppRepository {
         }
     }
 
-    fun deleteGroup(membership: Membership){
+    fun deleteMembership(membership: Membership){
         val listTmp = listOfMembership.value ?: ListOfMembership()
         if(listTmp.items.remove(membership))
             listOfMembership.postValue(listTmp)
-        setCurrentGroup(0)
+        setCurrentMembership(0)
     }
 
     val clientMemberships
@@ -209,10 +209,10 @@ class AppRepository {
         setCurrentVisit(0)
     }
 
-    val groupVisits
+    val membershipVisits
        get()= listOfVisit.value?.items?.filter {
            it.membershipID== (membership.value?.id ?: 0) }?.sortedBy { it.shortName } ?: listOf()
 
-    fun getGroupVisits(groupID: UUID) =
-        listOfVisit.value?.items?.filter { it.membershipID == groupID }?.sortedBy {it.shortName } ?: listOf()
+    fun getMembershipVisits(membershipID: UUID) =
+        listOfVisit.value?.items?.filter { it.membershipID == membershipID }?.sortedBy {it.shortName } ?: listOf()
 }
