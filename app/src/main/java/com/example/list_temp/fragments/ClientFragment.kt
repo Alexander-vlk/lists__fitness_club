@@ -18,7 +18,7 @@ import com.example.list_temp.MainActivity
 import com.example.list_temp.NamesOfFragment
 import com.example.list_temp.R
 import com.example.list_temp.databinding.FragmentFacultyBinding
-import com.example.list_temp.data.Faculty
+import com.example.list_temp.data.Client
 import com.example.list_temp.interfaces.MainActivityCallbacks
 
 class ClientFragment : Fragment() , MainActivity.Edit{
@@ -32,7 +32,7 @@ class ClientFragment : Fragment() , MainActivity.Edit{
         }
     }
 
-    private lateinit var viewModel: FacultyViewModel
+    private lateinit var viewModel: ClientViewModel
     private lateinit var  _binding : FragmentFacultyBinding
     val binding
         get()=_binding
@@ -51,7 +51,7 @@ class ClientFragment : Fragment() , MainActivity.Edit{
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 
         super.onViewCreated(view, savedInstanceState)
-        viewModel = ViewModelProvider(this).get(FacultyViewModel::class.java)
+        viewModel = ViewModelProvider(this).get(ClientViewModel::class.java)
         viewModel.facultyList.observe(viewLifecycleOwner){
             if (it != null)
                 binding.rvFaculty.adapter=FacultyAdapter(it.items)
@@ -109,7 +109,7 @@ class ClientFragment : Fragment() , MainActivity.Edit{
             .show()
     }
 
-    private inner class FacultyAdapter(private val items: List<Faculty>)
+    private inner class FacultyAdapter(private val items: List<Client>)
         : RecyclerView.Adapter<FacultyAdapter.ItemHolder>() {
 
         override fun onCreateViewHolder(
@@ -136,16 +136,16 @@ class ClientFragment : Fragment() , MainActivity.Edit{
         private inner class ItemHolder(view: View)
             : RecyclerView.ViewHolder(view) {
 
-            private lateinit var faculty : Faculty
+            private lateinit var client : Client
 
-            fun bind(faculty : Faculty) {
-                this.faculty = faculty
-                if (faculty==viewModel.faculty)
+            fun bind(client : Client) {
+                this.client = client
+                if (client==viewModel.faculty)
                     updateCurrentView(itemView)
                 val tv = itemView.findViewById<TextView>(R.id.tvFaculty)
-                tv.text = faculty.name
+                tv.text = client.name
                 tv.setOnClickListener {
-                    viewModel.setCurrentFaculty(faculty)
+                    viewModel.setCurrentFaculty(client)
                     updateCurrentView(itemView)
                 }
                 tv.setOnLongClickListener {

@@ -5,9 +5,9 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.addCallback
-import com.example.list_temp.data.Student
+import com.example.list_temp.data.Visit
 import com.example.list_temp.fragments.ClientFragment
-import com.example.list_temp.fragments.GroupFragment
+import com.example.list_temp.fragments.MembershipFragment
 import com.example.list_temp.fragments.StudentInputFragment
 import com.example.list_temp.interfaces.MainActivityCallbacks
 import com.example.list_temp.repository.AppRepository
@@ -92,17 +92,17 @@ class MainActivity : AppCompatActivity(), MainActivityCallbacks {
                 true
             }
             R.id.miAppendMembership -> {
-                val fedit: Edit = GroupFragment.getInstance()
+                val fedit: Edit = MembershipFragment.getInstance()
                 fedit.append()
                 true
             }
             R.id.miUpdateMembership -> {
-                val fedit: Edit = GroupFragment.getInstance()
+                val fedit: Edit = MembershipFragment.getInstance()
                 fedit.update()
                 true
             }
             R.id.miDeleteMembership -> {
-                val fedit: Edit = GroupFragment.getInstance()
+                val fedit: Edit = MembershipFragment.getInstance()
                 fedit.delete()
                 true
             }
@@ -123,27 +123,27 @@ class MainActivity : AppCompatActivity(), MainActivityCallbacks {
         _miDeleteMembership?.isVisible = fragmentType==NamesOfFragment.MEMBERSHIP
     }
 
-    override fun showFragment(fragmentType: NamesOfFragment, student: Student?) {
+    override fun showFragment(fragmentType: NamesOfFragment, visit: Visit?) {
         when (fragmentType){
             NamesOfFragment.CLIENT ->{
                 supportFragmentManager
                     .beginTransaction()
                     .replace(R.id.fcMain, ClientFragment.getInstance())
-                    .addToBackStack("faculty")
+                    .addToBackStack("client")
                     .commit()
             }
             NamesOfFragment.MEMBERSHIP ->{
                 supportFragmentManager
                     .beginTransaction()
-                    .replace(R.id.fcMain, GroupFragment.newInstance())
+                    .replace(R.id.fcMain, MembershipFragment.newInstance())
                     .addToBackStack(null)
                     .commit()
             }
             NamesOfFragment.VISIT -> {
-                if (student != null)
+                if (visit != null)
                     supportFragmentManager
                         .beginTransaction()
-                        .replace(R.id.fcMain, StudentInputFragment.newInstance(student))
+                        .replace(R.id.fcMain, StudentInputFragment.newInstance(visit))
                         .addToBackStack(null)
                         .commit()
                 }

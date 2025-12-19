@@ -3,13 +3,13 @@ package com.example.list_temp.data
 import java.util.Date
 import java.util.UUID
 
-data class Student(
+data class Visit(
     val id: UUID = UUID.randomUUID(),
     var lastName: String="",
     var firstName: String="",
     var middleName: String="",
     var birthDate: Date = Date(),
-    var groupID: UUID?=null,
+    var membershipID: UUID?=null,
     var phone: String="",
     var sex : Int=0
 ){

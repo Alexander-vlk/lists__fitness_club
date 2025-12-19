@@ -9,19 +9,17 @@ import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import com.example.list_temp.R
-import com.example.list_temp.data.Student
+import com.example.list_temp.data.Visit
 import com.example.list_temp.databinding.FragmentStudentInputBinding
 import com.example.list_temp.repository.AppRepository
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import java.text.SimpleDateFormat
-import java.time.LocalDate
-import java.util.Date
 
 private const val ARG_PARAM1 = "student_param"
 
 class StudentInputFragment : Fragment() {
-    private lateinit var student: Student
+    private lateinit var visit: Visit
     private lateinit var  _binding : FragmentStudentInputBinding
 
     val binding
@@ -32,10 +30,10 @@ class StudentInputFragment : Fragment() {
         arguments?.let {
             val param1 = it.getString(ARG_PARAM1)
             if (param1==null)
-                student=Student()
+                visit=Visit()
             else {
-                val paramType = object : TypeToken<Student>() {}.type
-                student = Gson().fromJson<Student>(param1, paramType)
+                val paramType = object : TypeToken<Visit>() {}.type
+                visit = Gson().fromJson<Visit>(param1, paramType)
             }
         }
     }
@@ -50,33 +48,33 @@ class StudentInputFragment : Fragment() {
         val adapter = ArrayAdapter(requireContext(),
             android.R.layout.simple_spinner_item, sexArray)
         binding.spSex.adapter = adapter
-        binding.spSex.setSelection(student.sex)
+        binding.spSex.setSelection(visit.sex)
         binding.spSex.onItemSelectedListener = object :
             AdapterView.OnItemSelectedListener{
                 override fun onItemSelected(parent: AdapterView<*>, view: View, position: Int, id: Long) {
-                    student.sex=position
+                    visit.sex=position
                 }
                  override fun onNothingSelected(parent: AdapterView<*>) { }
             }
         binding.cwBirthDate.setOnDateChangeListener { view, year, month, dayOfMonth ->
-            student.birthDate.time =
+            visit.birthDate.time =
                 SimpleDateFormat("yyyy.MM.dd")
-                    .parse("$year.$month.$dayOfMonth")?.time ?: student.birthDate.time
+                    .parse("$year.$month.$dayOfMonth")?.time ?: visit.birthDate.time
         }
-        binding.etFirstName.setText(student.firstName)
-        binding.etLastName.setText(student.lastName)
-        binding.etMiddleName.setText(student.middleName)
-        binding.etPhone.setText(student.phone)
-        binding.cwBirthDate.date = student.birthDate.time
+        binding.etFirstName.setText(visit.firstName)
+        binding.etLastName.setText(visit.lastName)
+        binding.etMiddleName.setText(visit.middleName)
+        binding.etPhone.setText(visit.phone)
+        binding.cwBirthDate.date = visit.birthDate.time
         binding.btnCancel.setOnClickListener{
             requireActivity().onBackPressedDispatcher.onBackPressed()
         }
         binding.btnSave.setOnClickListener {
-            student.lastName = binding.etLastName.text.toString()
-            student.firstName = binding.etFirstName.text.toString()
-            student.middleName = binding.etMiddleName.text.toString()
-            student.phone = binding.etPhone.text.toString()
-            AppRepository.getInstance().updateStudent(student)
+            visit.lastName = binding.etLastName.text.toString()
+            visit.firstName = binding.etFirstName.text.toString()
+            visit.middleName = binding.etMiddleName.text.toString()
+            visit.phone = binding.etPhone.text.toString()
+            AppRepository.getInstance().updateStudent(visit)
             requireActivity().onBackPressedDispatcher.onBackPressed()
         }
         return binding.root
@@ -84,10 +82,10 @@ class StudentInputFragment : Fragment() {
 
     companion object {
         @JvmStatic
-        fun newInstance(student: Student) =
+        fun newInstance(visit: Visit) =
             StudentInputFragment().apply {
                     arguments = Bundle().apply {
-                        putString(ARG_PARAM1, Gson().toJson(student))
+                        putString(ARG_PARAM1, Gson().toJson(visit))
                 }
             }
     }

@@ -1,6 +1,5 @@
 package com.example.list_temp.fragments
 
-import android.content.Context
 import androidx.lifecycle.ViewModelProvider
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -14,28 +13,27 @@ import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.example.list_temp.MainActivity
 import com.example.list_temp.R
-import com.example.list_temp.data.Faculty
-import com.example.list_temp.data.Group
+import com.example.list_temp.data.Membership
 import com.example.list_temp.databinding.FragmentGroupBinding
 import com.example.list_temp.interfaces.MainActivityCallbacks
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 
-class GroupFragment : Fragment(), MainActivity.Edit {
+class MembershipFragment : Fragment(), MainActivity.Edit {
 
     companion object {
-        private var INSTANCE : GroupFragment? = null
-        fun getInstance(): GroupFragment{
-            if (INSTANCE == null) INSTANCE =GroupFragment()
+        private var INSTANCE : MembershipFragment? = null
+        fun getInstance(): MembershipFragment{
+            if (INSTANCE == null) INSTANCE =MembershipFragment()
             return INSTANCE ?: throw Exception("GroupFragment не создан")
         }
-        fun newInstance() : GroupFragment{
-            INSTANCE = GroupFragment()
+        fun newInstance() : MembershipFragment{
+            INSTANCE = MembershipFragment()
             return INSTANCE!!
         }
     }
 
-    private lateinit var viewModel: GroupViewModel
+    private lateinit var viewModel: MembershipViewModel
     private var tabPosition : Int=0
     private lateinit  var _binding: FragmentGroupBinding
     private val binding get() = _binding!!
@@ -49,39 +47,39 @@ class GroupFragment : Fragment(), MainActivity.Edit {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        viewModel = ViewModelProvider(this).get(GroupViewModel::class.java)
+        viewModel = ViewModelProvider(this).get(MembershipViewModel::class.java)
         val ma = (requireActivity() as MainActivityCallbacks)
         ma.newTitle("Клиент \"${viewModel.faculty?.name}\"")
 
-        viewModel.groupList.observe(viewLifecycleOwner) {
+        viewModel.membershipList.observe(viewLifecycleOwner) {
             createUI(it)
         }
     }
 
     private inner class GroupPageAdapter(fa: FragmentActivity,
-                                         private val groups: List<Group>?): FragmentStateAdapter(fa) {
+                                         private val memberships: List<Membership>?): FragmentStateAdapter(fa) {
         override fun getItemCount(): Int {
-            return (groups?.size ?: 0)
+            return (memberships?.size ?: 0)
         }
 
         override fun createFragment(position: Int): Fragment {
-            return StudentsFragment.newInstance(groups!![position])
+            return VisitsFragment.newInstance(memberships!![position])
         }
     }
-    private fun createUI(groupList : List<Group>){
+    private fun createUI(membershipList : List<Membership>){
         binding.tlGroup.clearOnTabSelectedListeners()
         binding.tlGroup.removeAllTabs()
 
-        for (i in 0 until (groupList.size)){
+        for (i in 0 until (membershipList.size)){
             binding.tlGroup.addTab(binding.tlGroup.newTab().apply{
-                text= groupList.get(i).name
+                text= membershipList.get(i).name
             })
         }
-        val adapter= GroupPageAdapter(requireActivity(), viewModel.groupList.value)
+        val adapter= GroupPageAdapter(requireActivity(), viewModel.membershipList.value)
         binding.vpGroup.adapter=adapter
         TabLayoutMediator(binding.tlGroup,binding.vpGroup,true,true){
                 tab,pos ->
-            tab.text= groupList.get(pos).name
+            tab.text= membershipList.get(pos).name
         }.attach()
 
         tabPosition=0
@@ -96,7 +94,7 @@ class GroupFragment : Fragment(), MainActivity.Edit {
         binding.tlGroup.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener{
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 tabPosition= tab?.position!!
-                viewModel.setCurrentGroup(groupList[tabPosition])
+                viewModel.setCurrentGroup(membershipList[tabPosition])
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab?) {}

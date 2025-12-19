@@ -2,8 +2,8 @@ package com.example.list_temp.data
 
 import java.util.UUID
 
-data class Group(
+data class Membership(
     val id : UUID = UUID.randomUUID(),
     var name : String = "",
-    var facultyID: UUID ?= null
+    var clientID: UUID ?= null
 )

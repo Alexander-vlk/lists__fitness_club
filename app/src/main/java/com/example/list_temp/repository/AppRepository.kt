@@ -6,12 +6,12 @@ import androidx.preference.PreferenceManager
 import com.example.list_temp.MyApplication
 import com.example.list_temp.MyConsts.TAG
 import com.example.list_temp.R
-import com.example.list_temp.data.Faculty
-import com.example.list_temp.data.Group
-import com.example.list_temp.data.ListOfFaculty
-import com.example.list_temp.data.ListOfGroup
-import com.example.list_temp.data.ListOfStudent
-import com.example.list_temp.data.Student
+import com.example.list_temp.data.Client
+import com.example.list_temp.data.Membership
+import com.example.list_temp.data.ListOfClient
+import com.example.list_temp.data.ListOfMembership
+import com.example.list_temp.data.ListOfVisit
+import com.example.list_temp.data.Visit
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 
@@ -32,51 +32,49 @@ class AppRepository {
         }
     }
 
-    var listOfFaculty: MutableLiveData<ListOfFaculty?> = MutableLiveData()
-    var faculty : MutableLiveData<Faculty> = MutableLiveData()
+    var listOfClient: MutableLiveData<ListOfClient?> = MutableLiveData()
+    var client : MutableLiveData<Client> = MutableLiveData()
 
-    var listOfGroup: MutableLiveData<ListOfGroup?> = MutableLiveData()
-    var group : MutableLiveData<Group> = MutableLiveData()
+    var listOfMembership: MutableLiveData<ListOfMembership?> = MutableLiveData()
+    var membership : MutableLiveData<Membership> = MutableLiveData()
 
-    var listOfStudent: MutableLiveData<ListOfStudent?> = MutableLiveData()
-    var student : MutableLiveData<Student> = MutableLiveData()
+    var listOfVisit: MutableLiveData<ListOfVisit?> = MutableLiveData()
+    var visit : MutableLiveData<Visit> = MutableLiveData()
 
-    fun addFaculty(faculty: Faculty){
-        val listTmp = (listOfFaculty.value ?: ListOfFaculty()).apply {
-            items.add(faculty)
+    fun addFaculty(client: Client){
+        val listTmp = (listOfClient.value ?: ListOfClient()).apply {
+            items.add(client)
         }
-        listOfFaculty.postValue(listTmp)
-        setCurrentFaculty(faculty)
+        listOfClient.postValue(listTmp)
+        setCurrentFaculty(client)
     }
 
-    fun getFacultyPosition(faculty: Faculty):Int = listOfFaculty.value?.items?.indexOfFirst {
-        it.id==faculty.id} ?: -1
-
-    fun getFacultyPosition()=getFacultyPosition(faculty.value?: Faculty())
+    fun getFacultyPosition(client: Client):Int = listOfClient.value?.items?.indexOfFirst {
+        it.id==client.id} ?: -1
 
     fun setCurrentFaculty(position: Int){
-        if(listOfFaculty.value==null || position<0 ||
-            (listOfFaculty.value?.items?.size!!<=position))
+        if(listOfClient.value==null || position<0 ||
+            (listOfClient.value?.items?.size!!<=position))
             return
-        setCurrentFaculty(listOfFaculty.value?.items!![position])
+        setCurrentFaculty(listOfClient.value?.items!![position])
     }
-    fun setCurrentFaculty(_faculty:Faculty){
-        faculty.postValue(_faculty)
+    fun setCurrentFaculty(_client:Client){
+        client.postValue(_client)
     }
-    fun updateFaculty(faculty: Faculty){
-        val position = getFacultyPosition(faculty)
-        if (position < 0) addFaculty(faculty)
+    fun updateFaculty(client: Client){
+        val position = getFacultyPosition(client)
+        if (position < 0) addFaculty(client)
         else {
-            val listTmp = listOfFaculty.value!!
-            listTmp.items[position]=faculty
-            listOfFaculty.postValue(listTmp)
+            val listTmp = listOfClient.value!!
+            listTmp.items[position]=client
+            listOfClient.postValue(listTmp)
         }
     }
 
-    fun deleteFaculty(faculty: Faculty){
-        val listTmp = listOfFaculty.value!!
-        if(listTmp.items.remove(faculty)){
-            listOfFaculty.postValue(listTmp)
+    fun deleteFaculty(client: Client){
+        val listTmp = listOfClient.value!!
+        if(listTmp.items.remove(client)){
+            listOfClient.postValue(listTmp)
         }
         setCurrentFaculty(0)
     }
@@ -86,12 +84,12 @@ class AppRepository {
         val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
         sharedPreferences.edit().apply{
             val gson = Gson()
-            val lst=listOfFaculty.value?.items ?: listOf<Faculty>()
+            val lst=listOfClient.value?.items ?: listOf<Client>()
             val jsonString =gson.toJson(lst)
             Log.d(TAG,"Сохранение $jsonString")
             putString(context.getString(R.string.preference_key_faculty_list), jsonString)
-            putString(context.getString(R.string.preference_key_group_list), gson.toJson(listOfGroup.value?.items ?: listOf<Group>()))
-            putString(context.getString(R.string.preference_key_students_list), gson.toJson(listOfStudent.value?.items ?: listOf<Student>()))
+            putString(context.getString(R.string.preference_key_group_list), gson.toJson(listOfMembership.value?.items ?: listOf<Membership>()))
+            putString(context.getString(R.string.preference_key_students_list), gson.toJson(listOfVisit.value?.items ?: listOf<Visit>()))
             apply()
         }
     }
@@ -102,128 +100,119 @@ class AppRepository {
             val jsonString =getString(context.getString(R.string.preference_key_faculty_list),null)
             if (jsonString!=null) {
                 Log.d(TAG, "Чтение $jsonString")
-                val listType = object : TypeToken<List<Faculty>>() {}.type
-                val tempList = Gson().fromJson<List<Faculty>>(jsonString, listType)
-                val temp = ListOfFaculty()
+                val listType = object : TypeToken<List<Client>>() {}.type
+                val tempList = Gson().fromJson<List<Client>>(jsonString, listType)
+                val temp = ListOfClient()
                 temp.items = tempList.toMutableList()
                 Log.d(TAG, "Загрузка ${temp.toString()}")
-                listOfFaculty.postValue(temp)
+                listOfClient.postValue(temp)
 
             }
             val jsonStringG =getString(context.getString(R.string.preference_key_group_list),null)
             if (jsonStringG!=null) {
-                val listTypeG = object : TypeToken<List<Group>>() {}.type
-                val tempListG = Gson().fromJson<List<Group>>(jsonStringG, listTypeG)
-                val tempG = ListOfGroup()
+                val listTypeG = object : TypeToken<List<Membership>>() {}.type
+                val tempListG = Gson().fromJson<List<Membership>>(jsonStringG, listTypeG)
+                val tempG = ListOfMembership()
                 tempG.items = tempListG.toMutableList()
-                listOfGroup.postValue(tempG)
+                listOfMembership.postValue(tempG)
 
             }
             val jsonStringS =getString(context.getString(R.string.preference_key_students_list),null)
             if (jsonStringS!=null) {
-                val listTypeS = object : TypeToken<List<Student>>() {}.type
-                val tempListS = Gson().fromJson<List<Student>>(jsonStringS, listTypeS)
-                val tempS = ListOfStudent()
+                val listTypeS = object : TypeToken<List<Visit>>() {}.type
+                val tempListS = Gson().fromJson<List<Visit>>(jsonStringS, listTypeS)
+                val tempS = ListOfVisit()
                 tempS.items = tempListS.toMutableList()
-                listOfStudent.postValue(tempS)
-
+                listOfVisit.postValue(tempS)
             }
         }
     }
 
-    fun addGroup(group: Group){
-        val listTmp = (listOfGroup.value ?: ListOfGroup()).apply {
-            items.add(group)
+    fun addGroup(membership: Membership){
+        val listTmp = (listOfMembership.value ?: ListOfMembership()).apply {
+            items.add(membership)
         }
-        listOfGroup.postValue(listTmp)
-        setCurrentGroup(group)
+        listOfMembership.postValue(listTmp)
+        setCurrentGroup(membership)
     }
 
-    fun getGroupPosition(group: Group):Int = listOfGroup.value?.items?.indexOfFirst {
-        it.id==group.id} ?:-1
-    
-    fun getGroupPosition()=getGroupPosition(group.value?: Group())
+    fun getGroupPosition(membership: Membership):Int = listOfMembership.value?.items?.indexOfFirst {
+        it.id==membership.id} ?:-1
 
     fun setCurrentGroup(position: Int){
-        if(listOfGroup.value==null || position<0 ||
-            (listOfGroup.value?.items?.size!!<=position))
+        if(listOfMembership.value==null || position<0 ||
+            (listOfMembership.value?.items?.size!!<=position))
             return
-        setCurrentGroup(listOfGroup.value?.items!![position])
+        setCurrentGroup(listOfMembership.value?.items!![position])
     }
 
-    fun setCurrentGroup (_group:Group){
-        group.postValue(_group)
+    fun setCurrentGroup (_membership:Membership){
+        membership.postValue(_membership)
     }
 
-    fun updateGroup(group: Group){
-        val position = getGroupPosition(group)
-        if (position < 0) addGroup(group)
+    fun updateGroup(membership: Membership){
+        val position = getGroupPosition(membership)
+        if (position < 0) addGroup(membership)
         else {
-            val listTmp = listOfGroup.value!!
-            listTmp.items[position]=group
-            listOfGroup.postValue(listTmp)
+            val listTmp = listOfMembership.value!!
+            listTmp.items[position]=membership
+            listOfMembership.postValue(listTmp)
         }
     }
 
-    fun deleteGroup(group: Group){
-        val listTmp = listOfGroup.value ?: ListOfGroup()
-        if(listTmp.items.remove(group))
-            listOfGroup.postValue(listTmp)
+    fun deleteGroup(membership: Membership){
+        val listTmp = listOfMembership.value ?: ListOfMembership()
+        if(listTmp.items.remove(membership))
+            listOfMembership.postValue(listTmp)
         setCurrentGroup(0)
     }
 
     val facultyGroups
-      get()= listOfGroup.value?.items?.filter{
-          it.facultyID == (faculty.value?.id ?: 0)}?.sortedBy { it.name } ?: listOf()
+      get()= listOfMembership.value?.items?.filter{
+          it.clientID == (client.value?.id ?: 0)}?.sortedBy { it.name } ?: listOf()
 
-    fun getFacultyGroups(facultyID: UUID) =
-        (listOfGroup.value?.items?.filter{ it.facultyID == facultyID }?.sortedBy { it.name } ?: listOf())
-
-
-    fun addStudent(student: Student){
-        val listTmp = (listOfStudent.value ?: ListOfStudent()).apply {
-            items.add(student)
+    fun addStudent(visit: Visit){
+        val listTmp = (listOfVisit.value ?: ListOfVisit()).apply {
+            items.add(visit)
         }
-        listOfStudent.postValue(listTmp)
-        setCurrentStudent(student)
+        listOfVisit.postValue(listTmp)
+        setCurrentStudent(visit)
     }
 
-    fun getStudentPosition(student: Student):Int = listOfStudent.value?.items?.indexOfFirst {
-        it.id==student.id} ?:-1
-
-    fun getStudentPosition()=getStudentPosition(student.value?: Student())
+    fun getStudentPosition(visit: Visit):Int = listOfVisit.value?.items?.indexOfFirst {
+        it.id==visit.id} ?:-1
 
     fun setCurrentStudent(position: Int){
-        if(listOfStudent.value==null || position<0 ||
-            (listOfStudent.value?.items?.size!!<=position))
+        if(listOfVisit.value==null || position<0 ||
+            (listOfVisit.value?.items?.size!!<=position))
             return
-        setCurrentStudent(listOfStudent.value?.items!![position])
+        setCurrentStudent(listOfVisit.value?.items!![position])
     }
 
-    fun setCurrentStudent (_student:Student){
-        student.postValue(_student)
+    fun setCurrentStudent (_visit:Visit){
+        visit.postValue(_visit)
     }
 
-    fun updateStudent(student: Student){
-        val position = getStudentPosition(student)
-        if (position < 0) addStudent(student)
+    fun updateStudent(visit: Visit){
+        val position = getStudentPosition(visit)
+        if (position < 0) addStudent(visit)
         else {
-            val listTmp = listOfStudent.value!!
-            listTmp.items[position]=student
-            listOfStudent.postValue(listTmp)
+            val listTmp = listOfVisit.value!!
+            listTmp.items[position]=visit
+            listOfVisit.postValue(listTmp)
         }
     }
 
-    fun deleteStudent(student: Student){
-        val listTmp = listOfStudent.value ?: ListOfStudent()
-        if(listTmp.items.remove(student)) listOfStudent.postValue(listTmp)
+    fun deleteStudent(visit: Visit){
+        val listTmp = listOfVisit.value ?: ListOfVisit()
+        if(listTmp.items.remove(visit)) listOfVisit.postValue(listTmp)
         setCurrentStudent(0)
     }
 
     val groupStudents
-       get()= listOfStudent.value?.items?.filter {
-           it.groupID== (group.value?.id ?: 0) }?.sortedBy { it.shortName } ?: listOf()
+       get()= listOfVisit.value?.items?.filter {
+           it.membershipID== (membership.value?.id ?: 0) }?.sortedBy { it.shortName } ?: listOf()
 
     fun getGroupStudents(groupID: UUID) =
-        listOfStudent.value?.items?.filter { it.groupID == groupID }?.sortedBy {it.shortName } ?: listOf()
+        listOfVisit.value?.items?.filter { it.membershipID == groupID }?.sortedBy {it.shortName } ?: listOf()
 }
