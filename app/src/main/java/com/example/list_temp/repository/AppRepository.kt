@@ -87,9 +87,9 @@ class AppRepository {
             val lst=listOfClient.value?.items ?: listOf<Client>()
             val jsonString =gson.toJson(lst)
             Log.d(TAG,"Сохранение $jsonString")
-            putString(context.getString(R.string.preference_key_faculty_list), jsonString)
-            putString(context.getString(R.string.preference_key_group_list), gson.toJson(listOfMembership.value?.items ?: listOf<Membership>()))
-            putString(context.getString(R.string.preference_key_students_list), gson.toJson(listOfVisit.value?.items ?: listOf<Visit>()))
+            putString(context.getString(R.string.preference_key_client_list), jsonString)
+            putString(context.getString(R.string.preference_key_membership_list), gson.toJson(listOfMembership.value?.items ?: listOf<Membership>()))
+            putString(context.getString(R.string.preference_key_visit_list), gson.toJson(listOfVisit.value?.items ?: listOf<Visit>()))
             apply()
         }
     }
@@ -97,7 +97,7 @@ class AppRepository {
         val context= MyApplication.context
         val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
         sharedPreferences.apply{
-            val jsonString =getString(context.getString(R.string.preference_key_faculty_list),null)
+            val jsonString =getString(context.getString(R.string.preference_key_client_list),null)
             if (jsonString!=null) {
                 Log.d(TAG, "Чтение $jsonString")
                 val listType = object : TypeToken<List<Client>>() {}.type
@@ -108,7 +108,7 @@ class AppRepository {
                 listOfClient.postValue(temp)
 
             }
-            val jsonStringG =getString(context.getString(R.string.preference_key_group_list),null)
+            val jsonStringG =getString(context.getString(R.string.preference_key_membership_list),null)
             if (jsonStringG!=null) {
                 val listTypeG = object : TypeToken<List<Membership>>() {}.type
                 val tempListG = Gson().fromJson<List<Membership>>(jsonStringG, listTypeG)
@@ -117,7 +117,7 @@ class AppRepository {
                 listOfMembership.postValue(tempG)
 
             }
-            val jsonStringS =getString(context.getString(R.string.preference_key_students_list),null)
+            val jsonStringS =getString(context.getString(R.string.preference_key_visit_list),null)
             if (jsonStringS!=null) {
                 val listTypeS = object : TypeToken<List<Visit>>() {}.type
                 val tempListS = Gson().fromJson<List<Visit>>(jsonStringS, listTypeS)

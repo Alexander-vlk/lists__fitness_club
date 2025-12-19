@@ -10,7 +10,7 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import com.example.list_temp.R
 import com.example.list_temp.data.Visit
-import com.example.list_temp.databinding.FragmentStudentInputBinding
+import com.example.list_temp.databinding.FragmentVisitInputBinding
 import com.example.list_temp.repository.AppRepository
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
@@ -20,7 +20,7 @@ private const val ARG_PARAM1 = "student_param"
 
 class StudentInputFragment : Fragment() {
     private lateinit var visit: Visit
-    private lateinit var  _binding : FragmentStudentInputBinding
+    private lateinit var  _binding : FragmentVisitInputBinding
 
     val binding
         get()=_binding
@@ -42,7 +42,7 @@ class StudentInputFragment : Fragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
-        _binding=FragmentStudentInputBinding.inflate(inflater,container,false)
+        _binding=FragmentVisitInputBinding.inflate(inflater,container,false)
 
         val sexArray = resources.getStringArray(R.array.SEX)
         val adapter = ArrayAdapter(requireContext(),

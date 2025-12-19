@@ -14,7 +14,7 @@ import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.example.list_temp.MainActivity
 import com.example.list_temp.R
 import com.example.list_temp.data.Membership
-import com.example.list_temp.databinding.FragmentGroupBinding
+import com.example.list_temp.databinding.FragmentMembershipBinding
 import com.example.list_temp.interfaces.MainActivityCallbacks
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
@@ -35,12 +35,12 @@ class MembershipFragment : Fragment(), MainActivity.Edit {
 
     private lateinit var viewModel: MembershipViewModel
     private var tabPosition : Int=0
-    private lateinit  var _binding: FragmentGroupBinding
+    private lateinit  var _binding: FragmentMembershipBinding
     private val binding get() = _binding!!
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View? {
-        _binding = FragmentGroupBinding.inflate(inflater, container, false)
+        _binding = FragmentMembershipBinding.inflate(inflater, container, false)
         return binding.root
     }
 

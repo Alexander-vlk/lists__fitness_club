@@ -17,7 +17,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.list_temp.MainActivity
 import com.example.list_temp.NamesOfFragment
 import com.example.list_temp.R
-import com.example.list_temp.databinding.FragmentFacultyBinding
+import com.example.list_temp.databinding.FragmentClientBinding
 import com.example.list_temp.data.Client
 import com.example.list_temp.interfaces.MainActivityCallbacks
 
@@ -33,7 +33,7 @@ class ClientFragment : Fragment() , MainActivity.Edit{
     }
 
     private lateinit var viewModel: ClientViewModel
-    private lateinit var  _binding : FragmentFacultyBinding
+    private lateinit var  _binding : FragmentClientBinding
     val binding
         get()=_binding
 
@@ -42,7 +42,7 @@ class ClientFragment : Fragment() , MainActivity.Edit{
 
         val ma = (requireActivity() as MainActivityCallbacks)
         ma.newTitle("Список клиентов")
-        _binding= FragmentFacultyBinding.inflate(inflater, container,false)
+        _binding= FragmentClientBinding.inflate(inflater, container,false)
         binding.rvFaculty.layoutManager=
             LinearLayoutManager(context, LinearLayoutManager.VERTICAL ,false)
         return binding.root
@@ -116,7 +116,7 @@ class ClientFragment : Fragment() , MainActivity.Edit{
             parent: ViewGroup,
             viewType: Int
         ): FacultyAdapter.ItemHolder {
-            val view = layoutInflater.inflate(R.layout.element_faculty_list, parent, false)
+            val view = layoutInflater.inflate(R.layout.element_client_list, parent, false)
             return ItemHolder(view)
         }
         override fun getItemCount(): Int = items.size

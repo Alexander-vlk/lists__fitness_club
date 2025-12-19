@@ -23,7 +23,7 @@ import com.example.list_temp.NamesOfFragment
 import com.example.list_temp.R
 import com.example.list_temp.data.Membership
 import com.example.list_temp.data.Visit
-import com.example.list_temp.databinding.FragmentStudentsBinding
+import com.example.list_temp.databinding.FragmentVisitsBinding
 import com.example.list_temp.interfaces.MainActivityCallbacks
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.delay
@@ -40,7 +40,7 @@ class VisitsFragment : Fragment() {
     }
 
     private lateinit var viewModel: VisitsViewModel
-    private lateinit var  _binding : FragmentStudentsBinding
+    private lateinit var  _binding : FragmentVisitsBinding
     val binding
         get()=_binding
 
@@ -48,7 +48,7 @@ class VisitsFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding= FragmentStudentsBinding.inflate(inflater,container,false)
+        _binding= FragmentVisitsBinding.inflate(inflater,container,false)
         binding.rvStudent.layoutManager=
             LinearLayoutManager(context, LinearLayoutManager.VERTICAL ,false)
         return binding.root
@@ -92,7 +92,7 @@ class VisitsFragment : Fragment() {
             viewType: Int
         ): StudentAdapter.ItemHolder {
             val view = layoutInflater
-                .inflate(R.layout.element_student_list, parent, false)
+                .inflate(R.layout.element_visit_list, parent, false)
             return ItemHolder(view)
         }
         override fun getItemCount(): Int = items.size

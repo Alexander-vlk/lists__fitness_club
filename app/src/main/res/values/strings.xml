@@ -1,8 +1,8 @@
 <resources>
     <string name="app_name">list_temp</string>
-    <string name="preference_key_faculty_list">faculty_list</string>
-    <string name="preference_key_group_list">group_list</string>
-    <string name="preference_key_students_list">student_list</string>
+    <string name="preference_key_client_list">client_list</string>
+    <string name="preference_key_membership_list">membership_list</string>
+    <string name="preference_key_visit_list">visit_list</string>
     <string-array name="SEX">
         <item>Женский</item>
         <item>Мужской</item>

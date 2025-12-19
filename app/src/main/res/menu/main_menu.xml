@@ -6,30 +6,30 @@
         android:id="@+id/miAppendClient"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:title="Добавить факультет " />
+        android:title="Добавить клиента " />
     <item
         android:id="@+id/miUpdateClient"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:title="Изменить факультет" />
+        android:title="Изменить клиента" />
     <item
         android:id="@+id/miDeleteClient"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:title="Удалить факультет" />
+        android:title="Удалить клиента" />
     <item
         android:id="@+id/miAppendMembership"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:title="Добавить группу" />
+        android:title="Добавить абонемент" />
     <item
         android:id="@+id/miUpdateMembership"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:title="Изменить группу" />
+        android:title="Изменить абонемент" />
     <item
         android:id="@+id/miDeleteMembership"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:title="Удалить группу" />
+        android:title="Удалить абонемент" />
 </menu>

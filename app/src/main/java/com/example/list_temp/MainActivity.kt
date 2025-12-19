@@ -25,13 +25,6 @@ class MainActivity : AppCompatActivity(), MainActivityCallbacks {
 
         onBackPressedDispatcher.addCallback(this /* lifecycle owner */) {
             if (supportFragmentManager.backStackEntryCount > 0) {
-                                                                                                        /*
-                    val myFragment = supportFragmentManager.findFragmentByTag(SETTINGS_TAG)
-                    if (myFragment != null && myFragment.isVisible) {
-                        binding.activityMainToolbar.title=""
-                        checkPreference()
-                    }
-*/
                 supportFragmentManager.popBackStack()
                 when (activeFragment){
                     NamesOfFragment.CLIENT ->{
