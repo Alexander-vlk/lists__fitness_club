@@ -21,13 +21,13 @@ import com.example.list_temp.databinding.FragmentFacultyBinding
 import com.example.list_temp.data.Faculty
 import com.example.list_temp.interfaces.MainActivityCallbacks
 
-class FacultyFragment : Fragment() , MainActivity.Edit{
+class ClientFragment : Fragment() , MainActivity.Edit{
 
     companion object {
         //                                                                                                          fun newInstance() = FacultyFragment()
-        private var INSTANCE : FacultyFragment? = null
-        fun getInstance(): FacultyFragment{
-            if (INSTANCE== null) INSTANCE=FacultyFragment()
+        private var INSTANCE : ClientFragment? = null
+        fun getInstance(): ClientFragment{
+            if (INSTANCE== null) INSTANCE=ClientFragment()
             return INSTANCE ?: throw Exception("FacultyFragment не создан")
         }
     }
@@ -41,7 +41,7 @@ class FacultyFragment : Fragment() , MainActivity.Edit{
         savedInstanceState: Bundle?): View {
 
         val ma = (requireActivity() as MainActivityCallbacks)
-        ma.newTitle("СПИСОК ФАКУЛЬТЕТОВ")
+        ma.newTitle("Список клиентов")
         _binding= FragmentFacultyBinding.inflate(inflater, container,false)
         binding.rvFaculty.layoutManager=
             LinearLayoutManager(context, LinearLayoutManager.VERTICAL ,false)
@@ -150,7 +150,7 @@ class FacultyFragment : Fragment() , MainActivity.Edit{
                 }
                 tv.setOnLongClickListener {
                     tv.callOnClick()
-                    mainActivity?.showFragment( NamesOfFragment.GROUP)
+                    mainActivity?.showFragment( NamesOfFragment.MEMBERSHIP)
                     true
                 }
             }
@@ -159,7 +159,7 @@ class FacultyFragment : Fragment() , MainActivity.Edit{
     var mainActivity :MainActivityCallbacks? =null
     override fun onAttach(context: Context) {
         mainActivity = (context as MainActivityCallbacks)
-        mainActivity?.newTitle("Список факультетов")
+        mainActivity?.newTitle("Список клиентов")
         super.onAttach(context)
     }
 

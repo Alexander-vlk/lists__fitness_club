@@ -3,32 +3,32 @@
     xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item
-        android:id="@+id/miAppendFacultet"
+        android:id="@+id/miAppendClient"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:title="Добавить факультет " />
     <item
-        android:id="@+id/miUpdateFacultet"
+        android:id="@+id/miUpdateClient"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:title="Изменить факультет" />
     <item
-        android:id="@+id/miDeleteFacultet"
+        android:id="@+id/miDeleteClient"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:title="Удалить факультет" />
     <item
-        android:id="@+id/miAppendGroup"
+        android:id="@+id/miAppendMembership"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:title="Добавить группу" />
     <item
-        android:id="@+id/miUpdateGroup"
+        android:id="@+id/miUpdateMembership"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:title="Изменить группу" />
     <item
-        android:id="@+id/miDeleteGroup"
+        android:id="@+id/miDeleteMembership"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:title="Удалить группу" />

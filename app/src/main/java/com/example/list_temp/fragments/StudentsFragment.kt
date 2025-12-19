@@ -9,7 +9,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
@@ -26,7 +25,6 @@ import com.example.list_temp.data.Group
 import com.example.list_temp.data.Student
 import com.example.list_temp.databinding.FragmentStudentsBinding
 import com.example.list_temp.interfaces.MainActivityCallbacks
-import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -82,8 +80,8 @@ class StudentsFragment : Fragment() {
     }
 
     private fun editStudent(student: Student){
-        (requireActivity() as MainActivityCallbacks).showFragment(NamesOfFragment.STUDENT,student)
-        (requireActivity() as MainActivityCallbacks).newTitle("Группа ${viewModel.group.name}")
+        (requireActivity() as MainActivityCallbacks).showFragment(NamesOfFragment.VISIT,student)
+        (requireActivity() as MainActivityCallbacks).newTitle("Абонемент ${viewModel.group.name}")
     }
 
     private inner class StudentAdapter(private val items: List<Student>)

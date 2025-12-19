@@ -6,7 +6,7 @@ import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.addCallback
 import com.example.list_temp.data.Student
-import com.example.list_temp.fragments.FacultyFragment
+import com.example.list_temp.fragments.ClientFragment
 import com.example.list_temp.fragments.GroupFragment
 import com.example.list_temp.fragments.StudentInputFragment
 import com.example.list_temp.interfaces.MainActivityCallbacks
@@ -34,14 +34,14 @@ class MainActivity : AppCompatActivity(), MainActivityCallbacks {
 */
                 supportFragmentManager.popBackStack()
                 when (activeFragment){
-                    NamesOfFragment.FACULTY ->{
+                    NamesOfFragment.CLIENT ->{
                         finish()
                     }
-                    NamesOfFragment.GROUP ->{
-                        activeFragment=NamesOfFragment.FACULTY
+                    NamesOfFragment.MEMBERSHIP ->{
+                        activeFragment=NamesOfFragment.CLIENT
                     }
-                    NamesOfFragment.STUDENT ->{
-                        activeFragment=NamesOfFragment.GROUP
+                    NamesOfFragment.VISIT ->{
+                        activeFragment=NamesOfFragment.MEMBERSHIP
                     }
                     else -> {}
                 }
@@ -53,55 +53,55 @@ class MainActivity : AppCompatActivity(), MainActivityCallbacks {
         showFragment(activeFragment,null)
     }
 
-    var activeFragment : NamesOfFragment=NamesOfFragment.FACULTY
+    var activeFragment : NamesOfFragment=NamesOfFragment.CLIENT
 
-    private  var  _miAppendFaculty: MenuItem? =null
-    private  var  _miUpdateFaculty: MenuItem? =null
-    private  var  _miDeleteFaculty: MenuItem? =null
-    private  var  _miAppendGroup: MenuItem? =null
-    private  var  _miUpdateGroup: MenuItem? =null
-    private  var  _miDeleteGroup: MenuItem? =null
+    private  var  _miAppendClient: MenuItem? =null
+    private  var  _miUpdateClient: MenuItem? =null
+    private  var  _miDeleteClient: MenuItem? =null
+    private  var  _miAppendMembership: MenuItem? =null
+    private  var  _miUpdateMembership: MenuItem? =null
+    private  var  _miDeleteMembership: MenuItem? =null
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.main_menu, menu)
-        _miAppendFaculty = menu?.findItem(R.id.miAppendFacultet)
-        _miUpdateFaculty = menu?.findItem(R.id.miUpdateFacultet)
-        _miDeleteFaculty = menu?.findItem(R.id.miDeleteFacultet)
-        _miAppendGroup = menu?.findItem(R.id.miAppendGroup)
-        _miUpdateGroup = menu?.findItem(R.id.miUpdateGroup)
-        _miDeleteGroup = menu?.findItem(R.id.miDeleteGroup)
+        _miAppendClient = menu?.findItem(R.id.miAppendClient)
+        _miUpdateClient = menu?.findItem(R.id.miUpdateClient)
+        _miDeleteClient = menu?.findItem(R.id.miDeleteClient)
+        _miAppendMembership = menu?.findItem(R.id.miAppendMembership)
+        _miUpdateMembership = menu?.findItem(R.id.miUpdateMembership)
+        _miDeleteMembership = menu?.findItem(R.id.miDeleteMembership)
         updateMenu(activeFragment)
         return true
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
-            R.id.miAppendFacultet -> {
-                val fedit: Edit = FacultyFragment.getInstance()
+            R.id.miAppendClient -> {
+                val fedit: Edit = ClientFragment.getInstance()
                 fedit.append()
                 true
             }
-            R.id.miUpdateFacultet -> {
-                val fedit: Edit = FacultyFragment.getInstance()
+            R.id.miUpdateClient -> {
+                val fedit: Edit = ClientFragment.getInstance()
                 fedit.update()
                 true
             }
-            R.id.miDeleteFacultet -> {
-                val fedit: Edit = FacultyFragment.getInstance()
+            R.id.miDeleteClient -> {
+                val fedit: Edit = ClientFragment.getInstance()
                 fedit.delete()
                 true
             }
-            R.id.miAppendGroup -> {
+            R.id.miAppendMembership -> {
                 val fedit: Edit = GroupFragment.getInstance()
                 fedit.append()
                 true
             }
-            R.id.miUpdateGroup -> {
+            R.id.miUpdateMembership -> {
                 val fedit: Edit = GroupFragment.getInstance()
                 fedit.update()
                 true
             }
-            R.id.miDeleteGroup -> {
+            R.id.miDeleteMembership -> {
                 val fedit: Edit = GroupFragment.getInstance()
                 fedit.delete()
                 true
@@ -110,47 +110,36 @@ class MainActivity : AppCompatActivity(), MainActivityCallbacks {
         }
     }
 
-                                                                                                        /*
-    override fun onResume() {
-        super.onResume()
-        showFaculty()
-    }
-*/
-
-    fun showFaculty() {
-        showFragment(NamesOfFragment.FACULTY)
-    }
-
     override fun newTitle(_title: String) {
         title=_title
     }
 
     private fun updateMenu(fragmentType: NamesOfFragment){
-        _miAppendFaculty?.isVisible = fragmentType==NamesOfFragment.FACULTY
-        _miUpdateFaculty?.isVisible = fragmentType==NamesOfFragment.FACULTY
-        _miDeleteFaculty?.isVisible = fragmentType==NamesOfFragment.FACULTY
-        _miAppendGroup?.isVisible = fragmentType==NamesOfFragment.GROUP
-        _miUpdateGroup?.isVisible = fragmentType==NamesOfFragment.GROUP
-        _miDeleteGroup?.isVisible = fragmentType==NamesOfFragment.GROUP
+        _miAppendClient?.isVisible = fragmentType==NamesOfFragment.CLIENT
+        _miUpdateClient?.isVisible = fragmentType==NamesOfFragment.CLIENT
+        _miDeleteClient?.isVisible = fragmentType==NamesOfFragment.CLIENT
+        _miAppendMembership?.isVisible = fragmentType==NamesOfFragment.MEMBERSHIP
+        _miUpdateMembership?.isVisible = fragmentType==NamesOfFragment.MEMBERSHIP
+        _miDeleteMembership?.isVisible = fragmentType==NamesOfFragment.MEMBERSHIP
     }
 
     override fun showFragment(fragmentType: NamesOfFragment, student: Student?) {
         when (fragmentType){
-            NamesOfFragment.FACULTY ->{
+            NamesOfFragment.CLIENT ->{
                 supportFragmentManager
                     .beginTransaction()
-                    .replace(R.id.fcMain, FacultyFragment.getInstance())
+                    .replace(R.id.fcMain, ClientFragment.getInstance())
                     .addToBackStack("faculty")
                     .commit()
             }
-            NamesOfFragment.GROUP ->{
+            NamesOfFragment.MEMBERSHIP ->{
                 supportFragmentManager
                     .beginTransaction()
                     .replace(R.id.fcMain, GroupFragment.newInstance())
                     .addToBackStack(null)
                     .commit()
             }
-            NamesOfFragment.STUDENT -> {
+            NamesOfFragment.VISIT -> {
                 if (student != null)
                     supportFragmentManager
                         .beginTransaction()
