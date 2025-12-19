@@ -18,6 +18,9 @@ import com.example.list_temp.databinding.FragmentMembershipBinding
 import com.example.list_temp.interfaces.MainActivityCallbacks
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class MembershipFragment : Fragment(), MainActivity.Edit {
 
@@ -108,7 +111,13 @@ class MembershipFragment : Fragment(), MainActivity.Edit {
     }
 
     override fun update() {
-        editMembership(viewModel.membership?.name ?: "" )
+        val membership = viewModel.membership
+
+        editMembership(
+            membershipName = membership?.name ?: "",
+            dateStart = membership?.dateStart ?: Date(),
+            dateEnd = membership?.dateEnd ?: Date()
+        )
     }
 
     override fun delete() {
@@ -129,22 +138,38 @@ class MembershipFragment : Fragment(), MainActivity.Edit {
             .show()
     }
 
-    private fun editMembership(membershipName : String=""){
-        val mDialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_string, null)
+    private fun parseDate(value: String): Date {
+        val formatter = SimpleDateFormat(
+            "EEE MMM dd HH:mm:ss zzz yyyy",
+            Locale.ENGLISH
+        )
+        return formatter.parse(value) ?: Date()
+    }
+
+    private fun editMembership(
+        membershipName: String = "",
+        dateStart: Date = Date(),
+        dateEnd: Date = Date()
+    ) {
+        val mDialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialo_membership, null)
         val messageText= mDialogView.findViewById<TextView>(R.id.tvInfo)
         val inputString= mDialogView.findViewById<EditText>(R.id.etString)
+        val dateStartInput = mDialogView.findViewById<EditText>(R.id.dateStart)
+        val dateEndInput = mDialogView.findViewById<EditText>(R.id.dateEnd)
         inputString.setText(membershipName)
+        dateStartInput.setText(dateStart.toString())
+        dateEndInput.setText(dateEnd.toString())
         messageText.text="Укажите наименование абонемента"
 
         android.app.AlertDialog.Builder(requireContext())
-            .setTitle("ИЗМЕНЕНИЕ ДАННЫХ") // заголовок
+            .setTitle("ИЗМЕНЕНИЕ ДАННЫХ")
             .setView(mDialogView)
             .setPositiveButton("подтверждаю") { _, _ ->
                 if (inputString.text.isNotBlank()) {
                     if (membershipName.isBlank())
-                        viewModel.appendMembership(inputString.text.toString())
+                        viewModel.appendMembership(inputString.text.toString(), parseDate(dateStartInput.text.toString()), parseDate(dateEndInput.text.toString()))
                     else
-                        viewModel.updateMembership(inputString.text.toString())
+                        viewModel.updateMembership(inputString.text.toString(), parseDate(dateStartInput.text.toString()), parseDate(dateEndInput.text.toString()))
                 }
             }
             .setNegativeButton("отмена",null)

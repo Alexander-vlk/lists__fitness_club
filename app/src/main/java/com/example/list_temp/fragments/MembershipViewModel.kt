@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import com.example.list_temp.MyConsts.TAG
 import com.example.list_temp.data.Membership
 import com.example.list_temp.repository.AppRepository
+import java.util.Date
 
 class MembershipViewModel : ViewModel() {
 
@@ -32,17 +33,21 @@ class MembershipViewModel : ViewModel() {
         if (membership!=null)
             AppRepository.getInstance().deleteMembership(membership!!)
     }
-    fun appendMembership(membershipName : String){
+    fun appendMembership(membershipName : String, dateStart: Date, dateEnd: Date){
         val membership=Membership()
         membership.name=membershipName
+        membership.dateStart=dateStart
+        membership.dateEnd=dateEnd
         membership.clientID=client?.id
         AppRepository.getInstance().updateMembership(membership)
     }
-    fun updateMembership(membershipName: String){
+    fun updateMembership(membershipName: String, dateStart: Date, dateEnd: Date){
         if (_membership!=null){
             _membership!!.name=membershipName
             AppRepository.getInstance().updateMembership(_membership!!)
         }
+        _membership!!.dateStart = dateStart
+        _membership!!.dateEnd = dateEnd
     }
     fun setCurrentMembership(position: Int){
         if ((membershipList.value?.size ?: 0) > position)
