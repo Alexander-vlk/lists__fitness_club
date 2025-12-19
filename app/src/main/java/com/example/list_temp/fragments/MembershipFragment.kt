@@ -25,7 +25,7 @@ class MembershipFragment : Fragment(), MainActivity.Edit {
         private var INSTANCE : MembershipFragment? = null
         fun getInstance(): MembershipFragment{
             if (INSTANCE == null) INSTANCE =MembershipFragment()
-            return INSTANCE ?: throw Exception("GroupFragment не создан")
+            return INSTANCE ?: throw Exception("MemberShipFragment не создан")
         }
         fun newInstance() : MembershipFragment{
             INSTANCE = MembershipFragment()
@@ -49,7 +49,7 @@ class MembershipFragment : Fragment(), MainActivity.Edit {
 
         viewModel = ViewModelProvider(this).get(MembershipViewModel::class.java)
         val ma = (requireActivity() as MainActivityCallbacks)
-        ma.newTitle("Клиент \"${viewModel.faculty?.name}\"")
+        ma.newTitle("Клиент \"${viewModel.client?.name}\"")
 
         viewModel.membershipList.observe(viewLifecycleOwner) {
             createUI(it)
@@ -119,7 +119,7 @@ class MembershipFragment : Fragment(), MainActivity.Edit {
         if (viewModel.group==null) return
         AlertDialog.Builder(requireContext())
             .setTitle("Удаление!") // заголовок
-            .setMessage("Вы действительно хотите удалить группу ${viewModel.group?.name ?: ""}?") // сообщение
+            .setMessage("Вы действительно хотите удалить абонемент ${viewModel.group?.name ?: ""}?") // сообщение
             .setPositiveButton("ДА") { _, _ ->
                 viewModel.deleteGroup()
             }
@@ -134,7 +134,7 @@ class MembershipFragment : Fragment(), MainActivity.Edit {
         val messageText= mDialogView.findViewById<TextView>(R.id.tvInfo)
         val inputString= mDialogView.findViewById<EditText>(R.id.etString)
         inputString.setText(groupName)
-        messageText.text="Укажите наименование группы"
+        messageText.text="Укажите наименование абонемента"
 
         android.app.AlertDialog.Builder(requireContext())
             .setTitle("ИЗМЕНЕНИЕ ДАННЫХ") // заголовок

@@ -8,7 +8,7 @@ import androidx.activity.addCallback
 import com.example.list_temp.data.Visit
 import com.example.list_temp.fragments.ClientFragment
 import com.example.list_temp.fragments.MembershipFragment
-import com.example.list_temp.fragments.StudentInputFragment
+import com.example.list_temp.fragments.VisitInputFragment
 import com.example.list_temp.interfaces.MainActivityCallbacks
 import com.example.list_temp.repository.AppRepository
 
@@ -136,7 +136,7 @@ class MainActivity : AppCompatActivity(), MainActivityCallbacks {
                 if (visit != null)
                     supportFragmentManager
                         .beginTransaction()
-                        .replace(R.id.fcMain, StudentInputFragment.newInstance(visit))
+                        .replace(R.id.fcMain, VisitInputFragment.newInstance(visit))
                         .addToBackStack(null)
                         .commit()
                 }

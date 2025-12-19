@@ -24,11 +24,10 @@ import com.example.list_temp.interfaces.MainActivityCallbacks
 class ClientFragment : Fragment() , MainActivity.Edit{
 
     companion object {
-        //                                                                                                          fun newInstance() = FacultyFragment()
         private var INSTANCE : ClientFragment? = null
         fun getInstance(): ClientFragment{
             if (INSTANCE== null) INSTANCE=ClientFragment()
-            return INSTANCE ?: throw Exception("FacultyFragment не создан")
+            return INSTANCE ?: throw Exception("ClientFragment не создан")
         }
     }
 
@@ -43,7 +42,7 @@ class ClientFragment : Fragment() , MainActivity.Edit{
         val ma = (requireActivity() as MainActivityCallbacks)
         ma.newTitle("Список клиентов")
         _binding= FragmentClientBinding.inflate(inflater, container,false)
-        binding.rvFaculty.layoutManager=
+        binding.rvClient.layoutManager=
             LinearLayoutManager(context, LinearLayoutManager.VERTICAL ,false)
         return binding.root
     }
@@ -52,18 +51,18 @@ class ClientFragment : Fragment() , MainActivity.Edit{
 
         super.onViewCreated(view, savedInstanceState)
         viewModel = ViewModelProvider(this).get(ClientViewModel::class.java)
-        viewModel.facultyList.observe(viewLifecycleOwner){
+        viewModel.clientList.observe(viewLifecycleOwner){
             if (it != null)
-                binding.rvFaculty.adapter=FacultyAdapter(it.items)
+                binding.rvClient.adapter=ClientAdapter(it.items)
         }
     }
 
     override fun append() {
-        editFaculty()
+        editClient()
     }
 
     override fun update() {
-        editFaculty(viewModel.faculty?.name ?: "")
+        editClient(viewModel.client?.name ?: "")
     }
 
     override fun delete() {
@@ -73,10 +72,10 @@ class ClientFragment : Fragment() , MainActivity.Edit{
     private fun deleteDialog(){
         AlertDialog.Builder(requireContext())
             .setTitle("Удаление!") // заголовок
-            .setMessage("Вы действительно хотите удалить факультет " +
-                    "${viewModel.faculty?.name ?: ""}?") // сообщение
+            .setMessage("Вы действительно хотите удалить клиента " +
+                    "${viewModel.client?.name ?: ""}?")
             .setPositiveButton("ДА") { _, _ ->
-                viewModel.deleteFaculty()
+                viewModel.deleteClient()
             }
             .setNegativeButton("НЕТ", null)
             .setCancelable(true)
@@ -84,23 +83,23 @@ class ClientFragment : Fragment() , MainActivity.Edit{
             .show()
     }
 
-    private fun editFaculty(facultyName : String=""){
+    private fun editClient(clientName : String=""){
         val mDialogView = LayoutInflater.from(requireContext())
             .inflate(R.layout.dialog_string, null)
         val messageText= mDialogView.findViewById<TextView>(R.id.tvInfo)
         val inputString= mDialogView.findViewById<EditText>(R.id.etString)
-        inputString.setText(facultyName)
-        messageText.text="Укажите наименование факультета"
+        inputString.setText(clientName)
+        messageText.text="Укажите имя клиента"
 
         android.app.AlertDialog.Builder(requireContext())
-            .setTitle("ИЗМЕНЕНИЕ ДАННЫХ") // заголовок
+            .setTitle("ИЗМЕНЕНИЕ ДАННЫХ")
             .setView(mDialogView)
             .setPositiveButton("подтверждаю") { _, _ ->
                 if (inputString.text.isNotBlank()) {
-                    if (facultyName.isBlank())
-                        viewModel.appendFaculty(inputString.text.toString())
+                    if (clientName.isBlank())
+                        viewModel.appendClient(inputString.text.toString())
                     else
-                        viewModel.updateFaculty(inputString.text.toString())
+                        viewModel.updateClient(inputString.text.toString())
                 }
             }
             .setNegativeButton("отмена",null)
@@ -109,26 +108,26 @@ class ClientFragment : Fragment() , MainActivity.Edit{
             .show()
     }
 
-    private inner class FacultyAdapter(private val items: List<Client>)
-        : RecyclerView.Adapter<FacultyAdapter.ItemHolder>() {
+    private inner class ClientAdapter(private val items: List<Client>)
+        : RecyclerView.Adapter<ClientAdapter.ItemHolder>() {
 
         override fun onCreateViewHolder(
             parent: ViewGroup,
             viewType: Int
-        ): FacultyAdapter.ItemHolder {
+        ): ClientAdapter.ItemHolder {
             val view = layoutInflater.inflate(R.layout.element_client_list, parent, false)
             return ItemHolder(view)
         }
         override fun getItemCount(): Int = items.size
-        override fun onBindViewHolder(holder: FacultyAdapter.ItemHolder, position: Int) {
-            holder.bind(viewModel.facultyList.value!!.items[position])
+        override fun onBindViewHolder(holder: ClientAdapter.ItemHolder, position: Int) {
+            holder.bind(viewModel.clientList.value!!.items[position])
         }
         private var lastView : View? =null
         private fun updateCurrentView(view: View){
-            lastView?.findViewById<ConstraintLayout>(R.id.clFaculty)?.setBackgroundColor(
+            lastView?.findViewById<ConstraintLayout>(R.id.clClient)?.setBackgroundColor(
                 ContextCompat.getColor(requireContext(),R.color.white))
 
-            view.findViewById<ConstraintLayout>(R.id.clFaculty).setBackgroundColor(
+            view.findViewById<ConstraintLayout>(R.id.clClient).setBackgroundColor(
                 ContextCompat.getColor(requireContext(),R.color.pink))
             lastView=view
         }
@@ -140,12 +139,12 @@ class ClientFragment : Fragment() , MainActivity.Edit{
 
             fun bind(client : Client) {
                 this.client = client
-                if (client==viewModel.faculty)
+                if (client==viewModel.client)
                     updateCurrentView(itemView)
-                val tv = itemView.findViewById<TextView>(R.id.tvFaculty)
+                val tv = itemView.findViewById<TextView>(R.id.tvClient)
                 tv.text = client.name
                 tv.setOnClickListener {
-                    viewModel.setCurrentFaculty(client)
+                    viewModel.setCurrentClient(client)
                     updateCurrentView(itemView)
                 }
                 tv.setOnLongClickListener {

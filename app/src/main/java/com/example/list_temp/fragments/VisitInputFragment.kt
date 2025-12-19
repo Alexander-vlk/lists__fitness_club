@@ -16,9 +16,9 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import java.text.SimpleDateFormat
 
-private const val ARG_PARAM1 = "student_param"
+private const val ARG_PARAM1 = "visit_param"
 
-class StudentInputFragment : Fragment() {
+class VisitInputFragment : Fragment() {
     private lateinit var visit: Visit
     private lateinit var  _binding : FragmentVisitInputBinding
 
@@ -74,7 +74,7 @@ class StudentInputFragment : Fragment() {
             visit.firstName = binding.etFirstName.text.toString()
             visit.middleName = binding.etMiddleName.text.toString()
             visit.phone = binding.etPhone.text.toString()
-            AppRepository.getInstance().updateStudent(visit)
+            AppRepository.getInstance().updateVisit(visit)
             requireActivity().onBackPressedDispatcher.onBackPressed()
         }
         return binding.root
@@ -83,7 +83,7 @@ class StudentInputFragment : Fragment() {
     companion object {
         @JvmStatic
         fun newInstance(visit: Visit) =
-            StudentInputFragment().apply {
+            VisitInputFragment().apply {
                     arguments = Bundle().apply {
                         putString(ARG_PARAM1, Gson().toJson(visit))
                 }

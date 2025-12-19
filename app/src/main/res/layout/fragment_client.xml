@@ -6,7 +6,7 @@
     tools:context=".fragments.ClientFragment">
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvFaculty"
+        android:id="@+id/rvClient"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 </FrameLayout>

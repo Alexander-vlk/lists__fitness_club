@@ -2,7 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/clStudent"
+    android:id="@+id/clVisit"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
@@ -18,18 +18,18 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:id="@+id/tvStudentName"
+        android:id="@+id/tvVisitName"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:text="TextView"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/llStudentButtons"
+        app:layout_constraintEnd_toStartOf="@+id/llVisitButtons"
         app:layout_constraintStart_toEndOf="@+id/ibCall"
         app:layout_constraintTop_toTopOf="parent" />
 
     <LinearLayout
-        android:id="@+id/llStudentButtons"
+        android:id="@+id/llVisitButtons"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -37,7 +37,7 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageButton
-            android:id="@+id/ibEditStudent"
+            android:id="@+id/ibEditVisit"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
@@ -46,7 +46,7 @@
             android:src="@android:drawable/ic_menu_edit" />
 
         <ImageButton
-            android:id="@+id/ibDeleteStudent"
+            android:id="@+id/ibDeleteVisit"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"

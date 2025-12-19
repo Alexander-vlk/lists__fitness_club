@@ -16,16 +16,16 @@ class MembershipViewModel : ViewModel() {
 
     init {
         AppRepository.getInstance().listOfMembership.observeForever {
-            membershipList.postValue(AppRepository.getInstance().facultyGroups)
+            membershipList.postValue(AppRepository.getInstance().clientMemberships)
         }
 
         AppRepository.getInstance().membership.observeForever{
             _membership=it
-            Log.d(TAG, "GroupViewModel Текущая группа $it")
+            Log.d(TAG, "GroupViewModel Текущий абонемент $it")
         }
 
         AppRepository.getInstance().client.observeForever{
-            membershipList.postValue(AppRepository.getInstance().facultyGroups)
+            membershipList.postValue(AppRepository.getInstance().clientMemberships)
         }
     }
     fun deleteGroup(){
@@ -35,7 +35,7 @@ class MembershipViewModel : ViewModel() {
     fun appendGroup(groupName : String){
         val membership=Membership()
         membership.name=groupName
-        membership.clientID=faculty?.id
+        membership.clientID=client?.id
         AppRepository.getInstance().updateGroup(membership)
     }
     fun updateGroup(groupName: String){
@@ -53,6 +53,6 @@ class MembershipViewModel : ViewModel() {
     }
     val getGroupListPosition
         get()= membershipList.value?.indexOfFirst {it.id==group?.id} ?:-1
-    val faculty
+    val client
         get()=AppRepository.getInstance().client.value
 }

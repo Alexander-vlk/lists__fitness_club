@@ -8,44 +8,44 @@ import com.example.list_temp.data.ListOfClient
 import com.example.list_temp.repository.AppRepository
 
 class ClientViewModel : ViewModel() {
-    var facultyList: MutableLiveData<ListOfClient?> = MutableLiveData()
+    var clientList: MutableLiveData<ListOfClient?> = MutableLiveData()
     private var _client : Client? = null
-    val faculty
+    val client
         get()=_client
 
-    private val facultyListObserver = Observer<ListOfClient?>{
+    private val clientListObserver = Observer<ListOfClient?>{
             list ->
-        facultyList.postValue(list)
+        clientList.postValue(list)
     }
     
     init {
-        AppRepository.getInstance().listOfClient.observeForever(facultyListObserver)
+        AppRepository.getInstance().listOfClient.observeForever(clientListObserver)
         AppRepository.getInstance().client.observeForever{
             _client=it
         }
     }
 
-    fun deleteFaculty(){
-        if (faculty!=null)
-            AppRepository.getInstance().deleteFaculty(faculty!!)
+    fun deleteClient(){
+        if (client!=null)
+            AppRepository.getInstance().deleteClient(client!!)
     }
 
-    fun appendFaculty(facultyName : String){
+    fun appendClient(clientName : String){
         val client=Client()
-        client.name=facultyName
-        AppRepository.getInstance().updateFaculty(client)
+        client.name=clientName
+        AppRepository.getInstance().updateClient(client)
     }
 
 
-    fun updateFaculty(facultyName : String){
+    fun updateClient(clientName : String){
         if (_client!=null){
-            _client!!.name=facultyName
-            AppRepository.getInstance().updateFaculty(_client!!)
+            _client!!.name=clientName
+            AppRepository.getInstance().updateClient(_client!!)
         }
     }
 
-    fun setCurrentFaculty(client: Client){
-        AppRepository.getInstance().setCurrentFaculty(client)
+    fun setCurrentClient(client: Client){
+        AppRepository.getInstance().setCurrentClient(client)
     }
 }
 

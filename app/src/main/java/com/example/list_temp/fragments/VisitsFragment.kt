@@ -49,7 +49,7 @@ class VisitsFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         _binding= FragmentVisitsBinding.inflate(inflater,container,false)
-        binding.rvStudent.layoutManager=
+        binding.rvVisit.layoutManager=
             LinearLayoutManager(context, LinearLayoutManager.VERTICAL ,false)
         return binding.root
     }
@@ -59,19 +59,19 @@ class VisitsFragment : Fragment() {
         viewModel = ViewModelProvider(this).get(VisitsViewModel::class.java)
         viewModel.set_Group(membership)
         viewModel.visitList.observe(viewLifecycleOwner){
-            binding.rvStudent.adapter=StudentAdapter(it)
+            binding.rvVisit.adapter=VisitAdapter(it)
         }
-        binding.fabAppendStudent.setOnClickListener {
-            editStudent(Visit().apply{membershipID = viewModel.membership.id})
+        binding.fabAppendVisit.setOnClickListener {
+            editVisit(Visit().apply{membershipID = viewModel.membership.id})
         }
     }
 
     private fun deleteDialog(){
         AlertDialog.Builder(requireContext())
             .setTitle("Удаление!") // заголовок
-            .setMessage("Вы действительно хотите удалить студента ${viewModel.student?.shortName ?: ""}?") // сообщение
+            .setMessage("Вы действительно хотите удалить посещение ${viewModel.visit?.shortName ?: ""}?") // сообщение
             .setPositiveButton("ДА") { _, _ ->
-                viewModel.deleteStudent()
+                viewModel.deleteVisit()
             }
             .setNegativeButton("НЕТ", null)
             .setCancelable(true)
@@ -79,38 +79,38 @@ class VisitsFragment : Fragment() {
             .show()
     }
 
-    private fun editStudent(visit: Visit){
+    private fun editVisit(visit: Visit){
         (requireActivity() as MainActivityCallbacks).showFragment(NamesOfFragment.VISIT,visit)
         (requireActivity() as MainActivityCallbacks).newTitle("Абонемент ${viewModel.membership.name}")
     }
 
-    private inner class StudentAdapter(private val items: List<Visit>)
-        : RecyclerView.Adapter<StudentAdapter.ItemHolder>() {
+    private inner class VisitAdapter(private val items: List<Visit>)
+        : RecyclerView.Adapter<VisitAdapter.ItemHolder>() {
 
         override fun onCreateViewHolder(
             parent: ViewGroup,
             viewType: Int
-        ): StudentAdapter.ItemHolder {
+        ): VisitAdapter.ItemHolder {
             val view = layoutInflater
                 .inflate(R.layout.element_visit_list, parent, false)
             return ItemHolder(view)
         }
         override fun getItemCount(): Int = items.size
-        override fun onBindViewHolder(holder: StudentAdapter.ItemHolder, position: Int) {
+        override fun onBindViewHolder(holder: VisitAdapter.ItemHolder, position: Int) {
             holder.bind(viewModel.visitList.value!![position])
         }
         private var lastView : View? =null
         private fun updateCurrentView(view: View){ // вот тут (вторник)
-            val ll=lastView?.findViewById<LinearLayout>(R.id.llStudentButtons)
+            val ll=lastView?.findViewById<LinearLayout>(R.id.llVisitButtons)
             ll?.visibility=View.INVISIBLE
             ll?.layoutParams=ll?.layoutParams.apply { this?.width=1 }
             val ib = lastView?.findViewById<ImageButton>(R.id.ibCall)
             ib?.visibility=View.INVISIBLE
             ib?.layoutParams=ib?.layoutParams.apply { this?.width=1 }
 
-            lastView?.findViewById<ConstraintLayout>(R.id.clStudent)?.setBackgroundColor(
+            lastView?.findViewById<ConstraintLayout>(R.id.clVisit)?.setBackgroundColor(
                 ContextCompat.getColor(requireContext(),R.color.white))
-            view.findViewById<ConstraintLayout>(R.id.clStudent).setBackgroundColor(
+            view.findViewById<ConstraintLayout>(R.id.clVisit).setBackgroundColor(
                 ContextCompat.getColor(requireContext(),R.color.pink))
             lastView=view
         }
@@ -122,23 +122,23 @@ class VisitsFragment : Fragment() {
                                                                                                                                     //            @OptIn(DelicateCoroutinesApi::class)
             fun bind(visit: Visit) {
                 this.visit=visit
-                if (visit==viewModel.student)
+                if (visit==viewModel.visit)
                     updateCurrentView(itemView)
-                val tv = itemView.findViewById<TextView>(R.id.tvStudentName)
+                val tv = itemView.findViewById<TextView>(R.id.tvVisitName)
                 tv.text=visit.shortName
-                val cl= itemView.findViewById<ConstraintLayout>(R.id.clStudent)
+                val cl= itemView.findViewById<ConstraintLayout>(R.id.clVisit)
                 cl.setOnClickListener {
-                    viewModel.setCurrentStudent(visit)
+                    viewModel.setCurrentVisit(visit)
                     updateCurrentView(itemView)
                 }
-                itemView.findViewById<ImageButton>(R.id.ibEditStudent).setOnClickListener {
-                    editStudent(visit)
+                itemView.findViewById<ImageButton>(R.id.ibEditVisit).setOnClickListener {
+                    editVisit(visit)
                  }
-                itemView.findViewById<ImageButton>(R.id.ibDeleteStudent).setOnClickListener {
+                itemView.findViewById<ImageButton>(R.id.ibDeleteVisit).setOnClickListener {
                     deleteDialog()
                 }
 
-                val llb=itemView.findViewById<LinearLayout>(R.id.llStudentButtons)
+                val llb=itemView.findViewById<LinearLayout>(R.id.llVisitButtons)
                 llb.visibility=View.INVISIBLE
                 llb?.layoutParams=llb?.layoutParams.apply { this?.width=1 }
                 val ib=itemView.findViewById<ImageButton>(R.id.ibCall)

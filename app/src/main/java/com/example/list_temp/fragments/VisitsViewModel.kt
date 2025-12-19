@@ -11,7 +11,7 @@ class VisitsViewModel : ViewModel() {
     var visitList: MutableLiveData<List<Visit>> = MutableLiveData()
 
     private var _visit : Visit? = null
-    val student
+    val visit
         get()=_visit
 
     lateinit var membership :Membership
@@ -19,19 +19,19 @@ class VisitsViewModel : ViewModel() {
     fun set_Group(membership: Membership){
             this.membership=membership
            AppRepository.getInstance().listOfVisit.observeForever {
-            visitList.postValue(AppRepository.getInstance().getGroupStudents(membership.id))
+            visitList.postValue(AppRepository.getInstance().getGroupVisits(membership.id))
         }
         AppRepository.getInstance().visit.observeForever{
             _visit=it
         }
     }
 
-    fun deleteStudent(){
-        if (student!=null)
-            AppRepository.getInstance().deleteStudent(student!!)
+    fun deleteVisit(){
+        if (visit!=null)
+            AppRepository.getInstance().deleteVisit(visit!!)
     }
 
-    fun appendStudent(lastName : String, firstName : String, middleName:String,
+    fun appendVisit(lastName : String, firstName : String, middleName:String,
                       birthDate : Date, phone :String){
         val visit= Visit()
         visit.lastName=lastName
@@ -40,9 +40,9 @@ class VisitsViewModel : ViewModel() {
         visit.birthDate=birthDate
         visit.phone=phone
         visit.membershipID= membership.id
-        AppRepository.getInstance().updateStudent(visit)
+        AppRepository.getInstance().updateVisit(visit)
     }
-    fun updateStudent(lastName : String, firstName : String, middleName:String,
+    fun updateVisit(lastName : String, firstName : String, middleName:String,
                       birthDate : Date, phone: String){
         if (_visit!=null){
             _visit!!.lastName=lastName
@@ -50,10 +50,10 @@ class VisitsViewModel : ViewModel() {
             _visit!!.middleName=middleName
             _visit!!.birthDate=birthDate
             _visit!!.phone=phone
-            AppRepository.getInstance().updateStudent(_visit!!)
+            AppRepository.getInstance().updateVisit(_visit!!)
         }
     }
-    fun setCurrentStudent(visit: Visit){
-        AppRepository.getInstance().setCurrentStudent(visit)
+    fun setCurrentVisit(visit: Visit){
+        AppRepository.getInstance().setCurrentVisit(visit)
     }
 }

@@ -41,29 +41,29 @@ class AppRepository {
     var listOfVisit: MutableLiveData<ListOfVisit?> = MutableLiveData()
     var visit : MutableLiveData<Visit> = MutableLiveData()
 
-    fun addFaculty(client: Client){
+    fun addClient(client: Client){
         val listTmp = (listOfClient.value ?: ListOfClient()).apply {
             items.add(client)
         }
         listOfClient.postValue(listTmp)
-        setCurrentFaculty(client)
+        setCurrentClient(client)
     }
 
-    fun getFacultyPosition(client: Client):Int = listOfClient.value?.items?.indexOfFirst {
+    fun getClientPosition(client: Client):Int = listOfClient.value?.items?.indexOfFirst {
         it.id==client.id} ?: -1
 
-    fun setCurrentFaculty(position: Int){
+    fun setCurrentClient(position: Int){
         if(listOfClient.value==null || position<0 ||
             (listOfClient.value?.items?.size!!<=position))
             return
-        setCurrentFaculty(listOfClient.value?.items!![position])
+        setCurrentClient(listOfClient.value?.items!![position])
     }
-    fun setCurrentFaculty(_client:Client){
+    fun setCurrentClient(_client:Client){
         client.postValue(_client)
     }
-    fun updateFaculty(client: Client){
-        val position = getFacultyPosition(client)
-        if (position < 0) addFaculty(client)
+    fun updateClient(client: Client){
+        val position = getClientPosition(client)
+        if (position < 0) addClient(client)
         else {
             val listTmp = listOfClient.value!!
             listTmp.items[position]=client
@@ -71,12 +71,12 @@ class AppRepository {
         }
     }
 
-    fun deleteFaculty(client: Client){
+    fun deleteClient(client: Client){
         val listTmp = listOfClient.value!!
         if(listTmp.items.remove(client)){
             listOfClient.postValue(listTmp)
         }
-        setCurrentFaculty(0)
+        setCurrentClient(0)
     }
 
     fun saveData(){
@@ -167,35 +167,35 @@ class AppRepository {
         setCurrentGroup(0)
     }
 
-    val facultyGroups
+    val clientMemberships
       get()= listOfMembership.value?.items?.filter{
           it.clientID == (client.value?.id ?: 0)}?.sortedBy { it.name } ?: listOf()
 
-    fun addStudent(visit: Visit){
+    fun addVisit(visit: Visit){
         val listTmp = (listOfVisit.value ?: ListOfVisit()).apply {
             items.add(visit)
         }
         listOfVisit.postValue(listTmp)
-        setCurrentStudent(visit)
+        setCurrentVisit(visit)
     }
 
-    fun getStudentPosition(visit: Visit):Int = listOfVisit.value?.items?.indexOfFirst {
+    fun getVisitPosition(visit: Visit):Int = listOfVisit.value?.items?.indexOfFirst {
         it.id==visit.id} ?:-1
 
-    fun setCurrentStudent(position: Int){
+    fun setCurrentVisit(position: Int){
         if(listOfVisit.value==null || position<0 ||
             (listOfVisit.value?.items?.size!!<=position))
             return
-        setCurrentStudent(listOfVisit.value?.items!![position])
+        setCurrentVisit(listOfVisit.value?.items!![position])
     }
 
-    fun setCurrentStudent (_visit:Visit){
+    fun setCurrentVisit (_visit:Visit){
         visit.postValue(_visit)
     }
 
-    fun updateStudent(visit: Visit){
-        val position = getStudentPosition(visit)
-        if (position < 0) addStudent(visit)
+    fun updateVisit(visit: Visit){
+        val position = getVisitPosition(visit)
+        if (position < 0) addVisit(visit)
         else {
             val listTmp = listOfVisit.value!!
             listTmp.items[position]=visit
@@ -203,16 +203,16 @@ class AppRepository {
         }
     }
 
-    fun deleteStudent(visit: Visit){
+    fun deleteVisit(visit: Visit){
         val listTmp = listOfVisit.value ?: ListOfVisit()
         if(listTmp.items.remove(visit)) listOfVisit.postValue(listTmp)
-        setCurrentStudent(0)
+        setCurrentVisit(0)
     }
 
-    val groupStudents
+    val groupVisits
        get()= listOfVisit.value?.items?.filter {
            it.membershipID== (membership.value?.id ?: 0) }?.sortedBy { it.shortName } ?: listOf()
 
-    fun getGroupStudents(groupID: UUID) =
+    fun getGroupVisits(groupID: UUID) =
         listOfVisit.value?.items?.filter { it.membershipID == groupID }?.sortedBy {it.shortName } ?: listOf()
 }
