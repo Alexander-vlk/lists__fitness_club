@@ -47,25 +47,10 @@ class VisitInputFragment : Fragment() {
         val sexArray = resources.getStringArray(R.array.SEX)
         val adapter = ArrayAdapter(requireContext(),
             android.R.layout.simple_spinner_item, sexArray)
-        binding.spSex.adapter = adapter
-        binding.spSex.setSelection(visit.sex)
-        binding.spSex.onItemSelectedListener = object :
-            AdapterView.OnItemSelectedListener{
-                override fun onItemSelected(parent: AdapterView<*>, view: View, position: Int, id: Long) {
-                    visit.sex=position
-                }
-                 override fun onNothingSelected(parent: AdapterView<*>) { }
-            }
-        binding.cwBirthDate.setOnDateChangeListener { view, year, month, dayOfMonth ->
-            visit.birthDate.time =
-                SimpleDateFormat("yyyy.MM.dd")
-                    .parse("$year.$month.$dayOfMonth")?.time ?: visit.birthDate.time
-        }
         binding.etFirstName.setText(visit.firstName)
         binding.etLastName.setText(visit.lastName)
         binding.etMiddleName.setText(visit.middleName)
         binding.etPhone.setText(visit.phone)
-        binding.cwBirthDate.date = visit.birthDate.time
         binding.btnCancel.setOnClickListener{
             requireActivity().onBackPressedDispatcher.onBackPressed()
         }

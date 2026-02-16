@@ -127,7 +127,7 @@ class MembershipFragment : Fragment(), MainActivity.Edit {
     private fun deleteDialog(){
         if (viewModel.membership==null) return
         AlertDialog.Builder(requireContext())
-            .setTitle("Удаление!") // заголовок
+            .setTitle("Удаление!")
             .setMessage("Вы действительно хотите удалить абонемент ${viewModel.membership?.name ?: ""}?") // сообщение
             .setPositiveButton("ДА") { _, _ ->
                 viewModel.deleteMembership()

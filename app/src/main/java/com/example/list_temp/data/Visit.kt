@@ -11,7 +11,6 @@ data class Visit(
     var birthDate: Date = Date(),
     var membershipID: UUID?=null,
     var phone: String="",
-    var sex : Int=0
 ){
     val shortName
         get()=lastName +
